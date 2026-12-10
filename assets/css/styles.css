@@ -1309,7 +1309,14 @@ legend.form-label {
 }
 
 .stat-card.primary .stat-label { color: rgba(255, 255, 255, 0.72); }
-.stat-value { display: block; font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-value {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 
 .comparison-table th:not(:first-child),
 .comparison-table td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }

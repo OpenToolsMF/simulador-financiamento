@@ -9,12 +9,14 @@ const readJson = (file) => JSON.parse(readFileSync(join(root, file), 'utf8'));
 
 // A small DOM adapter for the real application scripts, not a second copy of
 // their parsers or financial logic. Layout and native events remain browser QA.
-async function loadApplication({ language = 'pt-BR', search = '', page = 'simulator', bcbData, trData, storage } = {}) {
+async function loadApplication({ language = 'pt-BR', search = '', page = 'simulator', bcbData, trData, storage,
+  sessionStorage, sessionStorageBlocked = false, basePath = '' } = {}) {
   const elements = new Map();
   const timers = new Map();
   const calculations = [];
   const charts = new Map();
   const saved = storage || new Map();
+  const session = sessionStorage || new Map();
   let timerId = 0;
 
   function element(selector) {
@@ -51,7 +53,7 @@ async function loadApplication({ language = 'pt-BR', search = '', page = 'simula
   const routes = page === 'comparison'
     ? { 'pt-BR': '/comparar/', en: '/en/compare/', es: '/es/comparar/' }
     : { 'pt-BR': '/', en: '/en/', es: '/es/' };
-  const location = new URL(`${routes[language]}${search}`, 'https://example.test');
+  const location = new URL(`${basePath}${routes[language]}${search}`, 'https://example.test');
   location.assign = (url) => { location.href = url; };
   const document = {
     querySelector: element, querySelectorAll: () => [],
@@ -69,6 +71,11 @@ async function loadApplication({ language = 'pt-BR', search = '', page = 'simula
     console, URL, URLSearchParams, Intl, Date, Buffer, TextEncoder, TextDecoder, document, location,
     history: { replaceState(_state, _title, url) { location.href = new URL(url, location).href; } },
     localStorage: { getItem: (key) => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value), removeItem: (key) => saved.delete(key) },
+    sessionStorage: {
+      getItem(key) { if (sessionStorageBlocked) throw new Error('Storage blocked'); return session.get(key) ?? null; },
+      setItem(key, value) { if (sessionStorageBlocked) throw new Error('Storage blocked'); session.set(key, value); },
+      removeItem(key) { if (sessionStorageBlocked) throw new Error('Storage blocked'); session.delete(key); },
+    },
     addEventListener() {}, requestAnimationFrame: (callback) => callback(),
     setTimeout(callback, delay) { timers.set(++timerId, { callback, delay }); return timerId; },
     clearTimeout: (id) => timers.delete(id),
@@ -105,7 +112,7 @@ async function loadApplication({ language = 'pt-BR', search = '', page = 'simula
     }
   }
   await settle();
-  return { element, context, calculations, charts, storage: saved, settle };
+  return { element, context, calculations, charts, storage: saved, sessionStorage: session, settle };
 }
 
 module.exports = { loadApplication };

@@ -122,6 +122,8 @@ Uma redução de parcela posterior preserva o ganho acumulado das aplicações p
 
 Campos de taxa usam parsing próprio, sem separador de milhar: `12,095` e `12.095` significam 12,095%, enquanto campos monetários continuam aceitando agrupamento. Taxas editáveis e cenários por URL preservam a precisão numérica completa ao carregar, restaurar ou trocar o idioma; limites de casas decimais usados em textos não devem alterar os valores calculados.
 
+Na comparação de bancos, a troca de idioma transporta os campos atuais por `sessionStorage` da mesma aba, sem incluí-los na URL. O rascunho é consumido na página de destino e preserva também campos vazios ou inválidos, sem substituí-los pelos padrões ou pela TR carregada depois. Se o navegador bloquear o armazenamento, a navegação continua disponível, mas o rascunho não pode ser transportado. Os cartões do resumo usam uma coluna no celular e mostram os valores completos, com quebra quando necessário.
+
 O gráfico de composição soma somente juros, amortização regular, amortização extra e custos mensais. A correção monetária atualiza o saldo e aparece nos custos acumulados, mas não é um desembolso adicional na coluna da parcela. O total mensal do tooltip vem da parcela calculada, mesmo quando algum item da legenda está oculto.
 
 Todas as páginas definem `Referrer-Policy` por meta tag como `origin`, antes dos scripts externos. A configuração do Analytics remove query strings, fragmentos e credenciais tanto de `page_location` quanto de `page_referrer`. Isso protege esses canais de telemetria sem remover o parâmetro `sim` necessário para abrir e restaurar cenários.
@@ -195,5 +197,7 @@ O GitHub Pages usa o workflow `.github/workflows/deploy-pages.yml`:
 4. publica o artifact somente para `main`, execução manual ou chamada autorizada pelo atualizador de taxas.
 
 Pull requests executam build e testes sem publicar. Nas configurações do repositório, a fonte do GitHub Pages deve ser **GitHub Actions**. O domínio personalizado continua definido por `CNAME` e pela configuração do Pages.
+
+As Actions oficiais usam versões com runtime Node 24 (`checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pages-artifact@v5` e `deploy-pages@v5`). O Node usado para executar o build, os testes e os atualizadores continua na versão 20, definida por `node-version`.
 
 O artifact contém exatamente 75 páginas HTML, além de `sitemap.xml`, `robots.txt`, `CNAME`, `ads.txt` e assets locais. `_site/` é gerado e não deve ser versionado.

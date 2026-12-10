@@ -259,6 +259,7 @@
   const BCB_CREDIT_RATES_DATA_URL = assetUrl('data/bcb-credit-rates.json');
   const CHART_JS_URL = assetUrl('vendor/chartjs/chart.umd.min.js');
   const CHART_PRELOAD_ROOT_MARGIN = '700px 0px';
+  const LANGUAGE_DRAFT_KEY = 'mapa-das-parcelas-comparison-language-v1';
 
   const languageSelect = document.querySelector('#language-select');
   const financedValueInput = document.querySelector('#comparison-financed-value');
@@ -889,9 +890,51 @@
     autoCalculationTimer = globalScope.setTimeout(recalculate, 300);
   }
 
+  function saveLanguageDraft() {
+    try {
+      globalScope.sessionStorage?.setItem(LANGUAGE_DRAFT_KEY, JSON.stringify({
+        version: 1,
+        amount: financedValueInput.value,
+        term: termInput.value,
+        correction: correctionRateInput.value,
+        system: systemInput.value,
+        creditType: creditTypeInput.value,
+      }));
+    } catch {
+      // Navigation remains available when browser storage is blocked.
+    }
+  }
+
+  function restoreLanguageDraft() {
+    try {
+      const raw = globalScope.sessionStorage?.getItem(LANGUAGE_DRAFT_KEY);
+      if (!raw) return false;
+      globalScope.sessionStorage.removeItem(LANGUAGE_DRAFT_KEY);
+      const draft = JSON.parse(raw);
+      if (draft?.version !== 1
+        || !['amount', 'term', 'correction', 'system', 'creditType'].every((key) => typeof draft[key] === 'string')
+        || !['sac', 'price'].includes(draft.system)
+        || !['realEstate', 'vehicle'].includes(draft.creditType)) return false;
+
+      financedValueInput.value = draft.amount;
+      formatMoneyInput(financedValueInput);
+      termInput.value = draft.term;
+      const correction = i18n.parseRatePercent(draft.correction);
+      correctionRateInput.value = Number.isFinite(correction) ? formatRateInput(correction) : draft.correction;
+      systemInput.value = draft.system;
+      creditTypeInput.value = draft.creditType;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async function initializeDefaults() {
-    financedValueInput.value = i18n.formatNumber(DEFAULT_FINANCED_CENTS / 100, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    termInput.value = String(DEFAULT_TERM);
+    const restored = restoreLanguageDraft();
+    if (!restored) {
+      financedValueInput.value = i18n.formatNumber(DEFAULT_FINANCED_CENTS / 100, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      termInput.value = String(DEFAULT_TERM);
+    }
     status.textContent = t('comparison.statusLoading');
 
     const [trReference, loadedBcbData] = await Promise.all([
@@ -899,7 +942,7 @@
       loadBcbData(),
     ]);
 
-    correctionRateInput.value = formatRateInput(trReference.ratePercent);
+    if (!restored) correctionRateInput.value = formatRateInput(trReference.ratePercent);
     bcbData = loadedBcbData;
     recalculate();
   }
@@ -907,6 +950,7 @@
   languageSelect?.addEventListener('change', () => {
     const nextLanguage = languageSelect.value;
     const nextUrl = i18n.localizedUrlForLanguage(nextLanguage, 'comparison');
+    if (nextUrl && nextUrl !== globalScope.location.href) saveLanguageDraft();
     i18n.setLanguage(nextLanguage);
     if (nextUrl && nextUrl !== globalScope.location.href) {
       globalScope.location.assign(nextUrl);

@@ -1485,7 +1485,7 @@
     }
 
     const cards = summaryHighlightItems(stats);
-    summaryGrid.innerHTML = cards.map(([label, value, variant]) => `<div class="col-6 col-lg-4 col-xl-3"><div class="stat-card ${variant}"><span class="stat-label">${label}</span><span class="stat-value">${value}</span></div></div>`).join('');
+    summaryGrid.innerHTML = cards.map(([label, value, variant]) => `<div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="stat-card ${variant}"><span class="stat-label">${label}</span><span class="stat-value">${value}</span></div></div>`).join('');
     summaryDetailBody.innerHTML = renderSummaryDetailRows(summaryDetailItems(stats));
     renderPrintKeyValueRows(printSummaryItems(stats), printSummaryBody, 3);
     projectionNote.classList.toggle('d-none', !(stats.totalCorrectionCents > 0 || stats.totalMonthlyExtraCostsCents > 0));
