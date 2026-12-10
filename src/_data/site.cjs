@@ -29,11 +29,11 @@ const pageDefinitions = {
     footerClass: ' no-print',
     scripts: [
       'assets/vendor/bootstrap/js/bootstrap.bundle.min.js',
-      'assets/js/i18n.js?v=20260821-compact-warning-tooltip',
+      'assets/js/i18n.js?v=20261210-exact-rates',
       'assets/js/finance.js?v=20261012-preserve-term-gains',
       'assets/js/simulation-state.js?v=20260821-ordered-extras',
-      'assets/js/chart-data.js?v=20260821-composition-tooltip',
-      'assets/js/app.js?v=20260821-compact-warning-tooltip',
+      'assets/js/chart-data.js?v=20261210-cash-composition',
+      'assets/js/app.js?v=20261210-exact-rates-composition',
     ],
     adsense: true,
     footerInContent: true,
@@ -48,9 +48,9 @@ const pageDefinitions = {
     footerClass: '',
     scripts: [
       'assets/vendor/bootstrap/js/bootstrap.bundle.min.js',
-      'assets/js/i18n.js?v=20260821-ordered-extras',
+      'assets/js/i18n.js?v=20261210-exact-rates',
       'assets/js/finance.js?v=20261012-preserve-term-gains',
-      'assets/js/comparison.js?v=20260724-comparison-charts',
+      'assets/js/comparison.js?v=20261210-exact-rates',
     ],
     adsense: true,
   },
@@ -63,7 +63,7 @@ const pageDefinitions = {
     styleVersion: '20260812-amortization-timing',
     footerClass: '',
     scripts: [
-      'assets/js/i18n.js?v=20260727-guides',
+      'assets/js/i18n.js?v=20261210-exact-rates',
       'assets/js/static-content.js?v=20260727-guides',
       'assets/js/content-index.js?v=20260727-guides',
     ],
@@ -79,7 +79,7 @@ const pageDefinitions = {
     styleVersion: '20260720-institutional-pages',
     footerClass: '',
     scripts: [
-      'assets/js/i18n.js?v=20260721-bcb-rates-annual',
+      'assets/js/i18n.js?v=20261210-exact-rates',
       'assets/js/privacy.js?v=20260720-institutional-pages',
     ],
     institutional: true,
@@ -93,7 +93,7 @@ const pageDefinitions = {
     styleVersion: '20260720-institutional-pages',
     footerClass: '',
     scripts: [
-      'assets/js/i18n.js?v=20260721-bcb-rates-annual',
+      'assets/js/i18n.js?v=20261210-exact-rates',
       'assets/js/privacy.js?v=20260720-institutional-pages',
     ],
     institutional: true,
@@ -107,7 +107,7 @@ const pageDefinitions = {
     styleVersion: '20260727-guides',
     footerClass: '',
     scripts: [
-      'assets/js/i18n.js?v=20260727-guides',
+      'assets/js/i18n.js?v=20261210-exact-rates',
       'assets/js/privacy.js?v=20260720-institutional-pages',
     ],
     institutional: true,

@@ -162,7 +162,7 @@ function assetReferences(html) {
 
     assert.match(
       html,
-      /page_location:\s*window\.location\.origin\s*\+\s*window\.location\.pathname/,
+      /page_location:\s*analyticsPageUrl\(window\.location\.href\)/,
       `${page.file}: GA4 remove query dos dados enviados automaticamente`,
     );
     assert.doesNotMatch(
@@ -170,6 +170,8 @@ function assetReferences(html) {
       /page_location:\s*window\.location\.href/,
       `${page.file}: GA4 não envia parâmetros financeiros da URL`,
     );
+    assert.match(html, /page_referrer:\s*analyticsPageUrl\(document\.referrer\)/,
+      `${page.file}: GA4 também sanitiza a referência de navegação`);
     assert.equal(extractHtmlLang(html), page.htmlLang, `${page.file}: html lang corresponde ao idioma da URL`);
     assert.equal(extractCanonical(html), page.url, `${page.file}: canonical corresponde à URL pública`);
     assert.deepEqual(extractAlternateLinks(html), expectedAlternates, `${page.file}: hreflang completo e recíproco`);

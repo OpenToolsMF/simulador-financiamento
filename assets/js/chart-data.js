@@ -75,7 +75,6 @@
       composition: {
         interest: monthlySeries(months, currentRows, 'interestCents'),
         regularAmortization: monthlySeries(months, currentRows, 'regularAmortizationCents'),
-        correction: monthlySeries(months, currentRows, 'correctionCents'),
         extraAmortization: monthlySeries(months, currentRows, 'extraPaymentCents'),
         monthlyExtraCosts: monthlySeries(months, currentRows, 'monthlyExtraCostCents'),
       },

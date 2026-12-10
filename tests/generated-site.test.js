@@ -103,8 +103,8 @@ async function collectHtmlFiles(directory) {
 
   for (const page of site.pages.filter((item) => item.pageKey === 'simulator')) {
     const html = await readFile(join(siteRoot, page.outputPath), 'utf8');
-    const chartDataPosition = html.indexOf('assets/js/chart-data.js?v=20260821-composition-tooltip');
-    const appPosition = html.indexOf('assets/js/app.js?v=20260821-compact-warning-tooltip');
+    const chartDataPosition = html.indexOf('assets/js/chart-data.js?v=');
+    const appPosition = html.indexOf('assets/js/app.js?v=');
     assert.ok(chartDataPosition >= 0, `${page.locale}: carrega o preparador de dados dos gráficos`);
     assert.ok(appPosition > chartDataPosition, `${page.locale}: carrega os dados dos gráficos antes do aplicativo`);
     assert.match(html, /id="extras-order-help"/, `${page.locale}: explica a ordem dos cartões`);

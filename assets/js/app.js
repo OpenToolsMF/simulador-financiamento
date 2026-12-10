@@ -151,7 +151,7 @@
   }
 
   function formatInterestRateInput(ratePercent) {
-    return i18n.formatRatePercent(ratePercent, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+    return i18n.formatRateInputValue(ratePercent);
   }
 
   function formatTrMonth(month) {
@@ -482,7 +482,7 @@
   }
 
   function parseDecimal(rawValue) {
-    const value = i18n.parseLocalizedNumber(rawValue);
+    const value = i18n.parseRatePercent(rawValue);
     return Number.isFinite(value) && value >= 0 ? value : Number.NaN;
   }
 
@@ -1088,7 +1088,7 @@
   function applyTrReferenceToCorrectionField(reference, generatedAt) {
     correctionModeInput.value = 'fixed';
     updateCorrectionFields();
-    monthlyCorrectionRateInput.value = formatRateInput(reference.ratePercent);
+    monthlyCorrectionRateInput.value = i18n.formatRateInputValue(reference.ratePercent, { minimumFractionDigits: 4 });
     monthlyCorrectionRateInput.classList.remove('is-invalid');
     monthlyCorrectionRateInput.removeAttribute('aria-invalid');
     document.querySelector('#monthly-correction-rate-error').textContent = '';
@@ -1238,11 +1238,8 @@
     });
   }
 
-  function localizedRateValue(ratePercent, digits = 6) {
-    return i18n.formatNumber(ratePercent, {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: digits,
-    });
+  function localizedRateValue(ratePercent) {
+    return i18n.formatRateInputValue(ratePercent, { minimumFractionDigits: 0 });
   }
 
   function applyCanonicalSimulationState(state) {
@@ -1557,8 +1554,11 @@
   }
 
   function chartCompositionTotalLabel(items) {
-    const total = chartData.sumTooltipItems(items);
-    return `${t('charts.monthlyTotal')}: ${i18n.formatCurrency(Math.round(total * 100))}`;
+    // The shared axis starts at month zero. Keep the actual payment total even
+    // when a legend item is hidden, rather than summing only visible datasets.
+    const month = items[0]?.dataIndex;
+    const row = currentComparison?.current.installments[month - 1];
+    return row ? `${t('charts.monthlyTotal')}: ${formatCurrency(row.totalPaymentCents)}` : undefined;
   }
 
   function escapeHtml(value) {
@@ -1621,11 +1621,14 @@
     if (Number.isFinite(interestRate)) interestRateInput.value = formatInterestRateInput(interestRate);
 
     const monthlyCorrectionRate = parseDecimal(monthlyCorrectionRateInput.value);
-    if (Number.isFinite(monthlyCorrectionRate)) monthlyCorrectionRateInput.value = formatRateInput(monthlyCorrectionRate);
+    if (Number.isFinite(monthlyCorrectionRate)) {
+      monthlyCorrectionRateInput.value = i18n.formatRateInputValue(monthlyCorrectionRate, { minimumFractionDigits: 4 });
+    }
 
     const correctionRates = parseCorrectionSeries(monthlyCorrectionSeriesInput.value);
     if (correctionRates) {
-      monthlyCorrectionSeriesInput.value = correctionRates.map((rate) => formatRateInput(rate * 100)).join('\n');
+      monthlyCorrectionSeriesInput.value = correctionRates
+        .map((rate) => i18n.formatRateInputValue(rate * 100, { minimumFractionDigits: 4 })).join('\n');
     }
   }
 
@@ -1823,7 +1826,6 @@
         datasets: [
           { label: t('charts.interest'), data: centsSeriesToReais(prepared.composition.interest), backgroundColor: color.red, stack: 'payment' },
           { label: t('charts.regularAmortization'), data: centsSeriesToReais(prepared.composition.regularAmortization), backgroundColor: color.green, stack: 'payment' },
-          { label: t('charts.correction'), data: centsSeriesToReais(prepared.composition.correction), backgroundColor: color.purple, stack: 'payment' },
           { label: t('charts.extraAmortization'), data: centsSeriesToReais(prepared.composition.extraAmortization), backgroundColor: color.amber, stack: 'payment' },
           { label: t('charts.monthlyExtraCosts'), data: centsSeriesToReais(prepared.composition.monthlyExtraCosts), backgroundColor: color.blue, stack: 'payment' },
         ],

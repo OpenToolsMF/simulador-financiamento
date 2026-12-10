@@ -39,6 +39,29 @@ test('soma somente valores finitos dos itens do tooltip', () => {
 });
 
 for (const system of ['sac', 'price']) {
+  for (const correction of [
+    { correctionMode: 'none' },
+    { correctionMode: 'fixed', monthlyCorrectionRate: 0.002 },
+    { correctionMode: 'custom', monthlyCorrectionRates: [0.001, 0.002, 0.0015] },
+  ]) {
+    test(`${system}/${correction.correctionMode}: composition is cash paid, not debt correction`, () => {
+      const comparison = finance.simulateComparison(config(system, [
+        { type: 'single', month: 2, valueCents: 100000, goal: 'term' },
+        { type: 'single', month: 2, valueCents: 50000, goal: 'payment' },
+      ], correction));
+      const prepared = chartData.build(comparison);
+      assert.deepEqual(Object.keys(prepared.composition).sort(),
+        ['interest', 'regularAmortization', 'extraAmortization', 'monthlyExtraCosts'].sort());
+      for (const row of comparison.current.installments) {
+        assert.equal(Object.values(prepared.composition).reduce((sum, series) => sum + series[row.number], 0),
+          row.totalPaymentCents, `month ${row.number}`);
+      }
+      assert.equal(prepared.costs.correction.at(-1), comparison.current.stats.totalCorrectionCents);
+    });
+  }
+}
+
+for (const system of ['sac', 'price']) {
   test(`${system}: mantém um eixo compartilhado sem amortização extra`, () => {
     const prepared = chartData.build(finance.simulateComparison(config(system)));
 

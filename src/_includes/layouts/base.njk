@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="{{ generatedPage.htmlLang }}">
   <head>
+    <meta charset="utf-8">
+    <meta name="referrer" content="origin">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8QCFQMHCZ3"></script>
     <script>
@@ -8,12 +10,21 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
+      function analyticsPageUrl(value) {
+        try {
+          const url = new URL(value);
+          return ['https:', 'http:'].includes(url.protocol) ? url.origin + url.pathname : '';
+        } catch {
+          return '';
+        }
+      }
+
       gtag('config', 'G-8QCFQMHCZ3', {
-        page_location: window.location.origin + window.location.pathname,
-        page_path: window.location.pathname
+        page_location: analyticsPageUrl(window.location.href),
+        page_path: window.location.pathname,
+        page_referrer: analyticsPageUrl(document.referrer)
       });
     </script>
-    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ generatedPage.description }}">
     {% if generatedPage.adsense %}<meta name="google-adsense-account" content="ca-pub-8780410675865678">

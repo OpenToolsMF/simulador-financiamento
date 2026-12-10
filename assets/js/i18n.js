@@ -1868,6 +1868,24 @@
     return formatNumber(ratePercent, digits);
   }
 
+  function formatRateInputValue(ratePercent, { minimumFractionDigits = 2 } = {}) {
+    if (!Number.isFinite(ratePercent)) return '';
+    // Editable rates must round-trip without the display-only four-decimal limit.
+    const value = formatNumber(ratePercent, { useGrouping: false, maximumSignificantDigits: 21 });
+    const separator = new Intl.NumberFormat(getLocale()).formatToParts(1.1)
+      .find((part) => part.type === 'decimal').value;
+    const fractionDigits = value.includes(separator) ? value.split(separator)[1].length : 0;
+    const padding = Math.max(0, minimumFractionDigits - fractionDigits);
+    return padding ? `${value}${fractionDigits ? '' : separator}${'0'.repeat(padding)}` : value;
+  }
+
+  function parseRatePercent(rawValue) {
+    const value = String(rawValue ?? '').trim().replace(/%$/, '').trim();
+    // Rate fields have no grouping: 12,095 and 12.095 both mean 12.095 percent.
+    if (!/^-?(?:\d+(?:[,.]\d*)?|[,.]\d+)$/.test(value)) return Number.NaN;
+    return Number(value.replace(',', '.'));
+  }
+
   function parseLocalizedNumber(rawValue) {
     let value = String(rawValue ?? '').trim();
     if (!value) return Number.NaN;
@@ -1984,8 +2002,10 @@
     formatMonth,
     formatPercent,
     formatRatePercent,
+    formatRateInputValue,
     formatNumber,
     parseLocalizedNumber,
+    parseRatePercent,
   };
 
   globalScope.FinancingI18n = api;

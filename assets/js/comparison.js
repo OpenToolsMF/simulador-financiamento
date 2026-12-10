@@ -459,7 +459,7 @@
   }
 
   function formatRateInput(value) {
-    return i18n.formatRatePercent(value, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+    return i18n.formatRateInputValue(value);
   }
 
   function formatCurrency(cents) {
@@ -795,7 +795,7 @@
   function readFormConfig() {
     const financedCents = centsFromInput(financedValueInput);
     const term = Number(termInput.value);
-    const correctionRatePercent = parseNumber(correctionRateInput.value);
+    const correctionRatePercent = i18n.parseRatePercent(correctionRateInput.value);
 
     if (!Number.isFinite(financedCents) || financedCents <= 0) return null;
     if (!Number.isInteger(term) || term < 1 || term > 600) return null;
@@ -914,7 +914,7 @@
     }
     applyTranslations();
     formatMoneyInput(financedValueInput);
-    correctionRateInput.value = formatRateInput(parseNumber(correctionRateInput.value));
+    correctionRateInput.value = formatRateInput(i18n.parseRatePercent(correctionRateInput.value));
     recalculate();
   });
 
@@ -938,7 +938,7 @@
   });
   financedValueInput.addEventListener('blur', () => formatMoneyInput(financedValueInput));
   correctionRateInput.addEventListener('blur', () => {
-    const rate = parseNumber(correctionRateInput.value);
+    const rate = i18n.parseRatePercent(correctionRateInput.value);
     if (Number.isFinite(rate)) correctionRateInput.value = formatRateInput(rate);
   });
 

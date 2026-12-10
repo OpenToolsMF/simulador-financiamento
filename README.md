@@ -120,6 +120,12 @@ A ordem do array `extraPayments` é parte do contrato da simulação v1 e define
 
 Uma redução de parcela posterior preserva o ganho acumulado das aplicações para prazo, inclusive quando ele ainda não elimina um mês inteiro. Para isso, o motor reduz proporcionalmente o cronograma de referência, sem substituir seu saldo pelo saldo efetivo nem apagar essa diferença. Aportes pequenos recorrentes para prazo continuam acumulando efeito em SAC e Price, com ou sem correção monetária; o prazo efetivo permanece expresso em meses inteiros. Estratégias mistas não têm garantia universal de custo menor que estratégias exclusivamente para prazo, pois também reduzem pagamentos regulares.
 
+Campos de taxa usam parsing próprio, sem separador de milhar: `12,095` e `12.095` significam 12,095%, enquanto campos monetários continuam aceitando agrupamento. Taxas editáveis e cenários por URL preservam a precisão numérica completa ao carregar, restaurar ou trocar o idioma; limites de casas decimais usados em textos não devem alterar os valores calculados.
+
+O gráfico de composição soma somente juros, amortização regular, amortização extra e custos mensais. A correção monetária atualiza o saldo e aparece nos custos acumulados, mas não é um desembolso adicional na coluna da parcela. O total mensal do tooltip vem da parcela calculada, mesmo quando algum item da legenda está oculto.
+
+Todas as páginas definem `Referrer-Policy` por meta tag como `origin`, antes dos scripts externos. A configuração do Analytics remove query strings, fragmentos e credenciais tanto de `page_location` quanto de `page_referrer`. Isso protege esses canais de telemetria sem remover o parâmetro `sim` necessário para abrir e restaurar cenários.
+
 Os guias e exemplos são escritos em Markdown. Cada tradução compartilha um `contentId` e declara no front matter título, descrição, categoria ou cenário, revisão editorial, dependências de dados, limitações, fontes e relacionamentos. Os campos opcionais `seoTitle`, `cardDescription` e `socialImage` permitem separar o título de busca, o resumo do hub e a arte social; quando ausentes, o gerador preserva os metadados padrão. Não coloque números derivados na prosa: use o shortcode `scenarioModule`, que recalcula indicadores, tabelas, gráfico e link para o simulador.
 
 ## Validação
@@ -153,6 +159,8 @@ Os testes automatizados cobrem principalmente:
 - correspondência entre os números publicados, o `FinanceSimulator` e o cenário decodificado de cada CTA;
 - round-trip preservando a ordem das regras e rejeição integral de versões, Base64, tipos, tamanhos, séries e amortizações inválidas;
 - 75 páginas, canonicals, `hreflang`, JSON-LD `CollectionPage`/`ItemList`/`Article`/`BreadcrumbList` e sitemap.
+- execução dos scripts reais da aplicação em um adaptador DOM mínimo, sem dependências adicionais, verificando taxa padrão, cronogramas de cenário, persistência entre idiomas, comparação e composição/tooltip;
+- bootstrap real do Analytics com URLs sintéticas e política de referência nas 75 páginas, incluindo parâmetros codificados, fragmentos, credenciais e entradas inválidas.
 
 Layout, impressão, Chart.js, foco, `localStorage` e comportamento visual em 390 px devem ser confirmados pelo smoke test no navegador antes da publicação.
 

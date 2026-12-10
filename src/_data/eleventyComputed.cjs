@@ -61,7 +61,7 @@ function contentGeneratedPage(data) {
     bodyClass: 'content-page-body',
     footerClass: '',
     scripts: [
-      'assets/js/i18n.js?v=20260812-amortization-timing',
+      'assets/js/i18n.js?v=20261210-exact-rates',
       'assets/js/static-content.js?v=20260812-amortization-timing',
     ],
     styleVersion: '20260812-amortization-timing',
