@@ -2,53 +2,13 @@
   "version": 2,
   "seriesCode": 226,
   "sourceUrl": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.226/dados",
-  "generatedAt": "2026-12-07T23:25:09.353Z",
+  "generatedAt": "2026-12-15T07:08:29.858Z",
   "latest": {
-    "startDate": "2026-12-04",
-    "endDate": "2027-01-04",
-    "ratePercent": 0.1098
+    "startDate": "2026-12-11",
+    "endDate": "2027-01-11",
+    "ratePercent": 0.1103
   },
   "rates": [
-    {
-      "startDate": "2025-12-07",
-      "endDate": "2026-01-07",
-      "ratePercent": 0.1702
-    },
-    {
-      "startDate": "2025-12-08",
-      "endDate": "2026-01-08",
-      "ratePercent": 0.1721
-    },
-    {
-      "startDate": "2025-12-09",
-      "endDate": "2026-01-09",
-      "ratePercent": 0.1721
-    },
-    {
-      "startDate": "2025-12-10",
-      "endDate": "2026-01-10",
-      "ratePercent": 0.1721
-    },
-    {
-      "startDate": "2025-12-11",
-      "endDate": "2026-01-11",
-      "ratePercent": 0.1701
-    },
-    {
-      "startDate": "2025-12-12",
-      "endDate": "2026-01-12",
-      "ratePercent": 0.1613
-    },
-    {
-      "startDate": "2025-12-13",
-      "endDate": "2026-01-13",
-      "ratePercent": 0.1602
-    },
-    {
-      "startDate": "2025-12-14",
-      "endDate": "2026-01-14",
-      "ratePercent": 0.17
-    },
     {
       "startDate": "2025-12-15",
       "endDate": "2026-01-15",
@@ -1823,6 +1783,41 @@
       "startDate": "2026-12-04",
       "endDate": "2027-01-04",
       "ratePercent": 0.1098
+    },
+    {
+      "startDate": "2026-12-05",
+      "endDate": "2027-01-05",
+      "ratePercent": 0.1105
+    },
+    {
+      "startDate": "2026-12-06",
+      "endDate": "2027-01-06",
+      "ratePercent": 0.1426
+    },
+    {
+      "startDate": "2026-12-07",
+      "endDate": "2027-01-07",
+      "ratePercent": 0.1689
+    },
+    {
+      "startDate": "2026-12-08",
+      "endDate": "2027-01-08",
+      "ratePercent": 0.169
+    },
+    {
+      "startDate": "2026-12-09",
+      "endDate": "2027-01-09",
+      "ratePercent": 0.1689
+    },
+    {
+      "startDate": "2026-12-10",
+      "endDate": "2027-01-10",
+      "ratePercent": 0.144
+    },
+    {
+      "startDate": "2026-12-11",
+      "endDate": "2027-01-11",
+      "ratePercent": 0.1103
     }
   ]
 }

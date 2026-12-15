@@ -4,22 +4,22 @@
     "realEstate": "https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/TaxasJurosMensalPorMes?$format=json",
     "vehicle": "https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/TaxasJurosDiariaPorInicioPeriodo?$format=json&$top=500&$filter=Modalidade%20eq%20'Aquisi%C3%A7%C3%A3o%20de%20ve%C3%ADculos%20-%20Prefixado'"
   },
-  "generatedAt": "2026-12-07T23:25:34.297Z",
-  "referencePeriod": "2026-10",
+  "generatedAt": "2026-12-15T07:08:42.704Z",
+  "referencePeriod": "2026-11",
   "defaultInterestRate": {
     "creditType": "realEstate",
     "modalityKey": "marketTr",
     "method": "median-market-tr-annual",
-    "referencePeriod": "2026-10",
-    "institutionCount": 12,
-    "monthlyRatePercent": 0.956012,
-    "annualEquivalentRatePercent": 12.095
+    "referencePeriod": "2026-11",
+    "institutionCount": 8,
+    "monthlyRatePercent": 0.924059,
+    "annualEquivalentRatePercent": 11.67
   },
   "creditTypes": {
     "realEstate": {
       "key": "realEstate",
       "label": "Financiamento imobiliário",
-      "referencePeriod": "2026-10",
+      "referencePeriod": "2026-11",
       "modalities": [
         {
           "key": "marketFixed",
@@ -28,25 +28,25 @@
           "sourceName": "Financiamento imobiliário com taxas de mercado - Prefixado",
           "institutions": [
             {
-              "institution": "CAIXA ECONOMICA FEDERAL",
-              "cnpj8": "00360305",
-              "position": 1,
-              "monthlyRatePercent": 0.87,
-              "annualRatePercent": 10.94
-            },
-            {
               "institution": "BCO SANTANDER (BRASIL) S.A.",
               "cnpj8": "90400888",
+              "position": 1,
+              "monthlyRatePercent": 1.16,
+              "annualRatePercent": 14.81
+            },
+            {
+              "institution": "BCO XP S.A.",
+              "cnpj8": "33264668",
               "position": 2,
               "monthlyRatePercent": 1.17,
-              "annualRatePercent": 14.98
+              "annualRatePercent": 15
             },
             {
               "institution": "APE POUPEX",
               "cnpj8": "00655522",
               "position": 3,
-              "monthlyRatePercent": 1.46,
-              "annualRatePercent": 19.06
+              "monthlyRatePercent": 1.47,
+              "annualRatePercent": 19.08
             }
           ]
         },
@@ -57,88 +57,60 @@
           "sourceName": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em TR",
           "institutions": [
             {
-              "institution": "BCO DO EST. DO PA S.A.",
-              "cnpj8": "04913711",
+              "institution": "APE POUPEX",
+              "cnpj8": "00655522",
               "position": 1,
-              "monthlyRatePercent": 0.8,
-              "annualRatePercent": 10
+              "monthlyRatePercent": 0.75,
+              "annualRatePercent": 9.41
             },
             {
               "institution": "BCO DO ESTADO DO RS S.A.",
               "cnpj8": "92702067",
               "position": 2,
-              "monthlyRatePercent": 0.83,
-              "annualRatePercent": 10.49
+              "monthlyRatePercent": 0.79,
+              "annualRatePercent": 9.89
             },
             {
               "institution": "BCO BANESTES S.A.",
               "cnpj8": "28127603",
               "position": 3,
-              "monthlyRatePercent": 0.85,
-              "annualRatePercent": 10.71
+              "monthlyRatePercent": 0.86,
+              "annualRatePercent": 10.79
             },
             {
-              "institution": "BANCO SICOOB S.A.",
-              "cnpj8": "02038232",
+              "institution": "BANCO COOPERATIVO SICREDI",
+              "cnpj8": "01181521",
               "position": 4,
-              "monthlyRatePercent": 0.87,
-              "annualRatePercent": 10.93
-            },
-            {
-              "institution": "BCO DO EST. DE SE S.A.",
-              "cnpj8": "13009717",
-              "position": 5,
               "monthlyRatePercent": 0.9,
-              "annualRatePercent": 11.35
+              "annualRatePercent": 11.37
             },
             {
               "institution": "CAIXA ECONOMICA FEDERAL",
               "cnpj8": "00360305",
-              "position": 6,
+              "position": 5,
               "monthlyRatePercent": 0.95,
               "annualRatePercent": 11.97
+            },
+            {
+              "institution": "BCO SANTANDER (BRASIL) S.A.",
+              "cnpj8": "90400888",
+              "position": 6,
+              "monthlyRatePercent": 0.98,
+              "annualRatePercent": 12.4
             },
             {
               "institution": "ITAÚ UNIBANCO S.A.",
               "cnpj8": "60701190",
               "position": 7,
-              "monthlyRatePercent": 0.97,
-              "annualRatePercent": 12.22
-            },
-            {
-              "institution": "BANCO COOPERATIVO SICREDI",
-              "cnpj8": "01181521",
-              "position": 8,
-              "monthlyRatePercent": 0.97,
-              "annualRatePercent": 12.23
-            },
-            {
-              "institution": "BCO BRADESCO S.A.",
-              "cnpj8": "60746948",
-              "position": 9,
-              "monthlyRatePercent": 0.97,
-              "annualRatePercent": 12.27
-            },
-            {
-              "institution": "BCO SANTANDER (BRASIL) S.A.",
-              "cnpj8": "90400888",
-              "position": 10,
-              "monthlyRatePercent": 0.97,
-              "annualRatePercent": 12.32
-            },
-            {
-              "institution": "BANCO INTER",
-              "cnpj8": "00416968",
-              "position": 11,
-              "monthlyRatePercent": 1.02,
-              "annualRatePercent": 12.97
+              "monthlyRatePercent": 0.98,
+              "annualRatePercent": 12.41
             },
             {
               "institution": "BCO DO BRASIL S.A.",
               "cnpj8": "00000000",
-              "position": 12,
-              "monthlyRatePercent": 1.13,
-              "annualRatePercent": 14.42
+              "position": 8,
+              "monthlyRatePercent": 1.1,
+              "annualRatePercent": 14.05
             }
           ]
         },
@@ -149,39 +121,25 @@
           "sourceName": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em IPCA",
           "institutions": [
             {
-              "institution": "BANCO SEMEAR",
-              "cnpj8": "00795423",
+              "institution": "OXY CH",
+              "cnpj8": "18282093",
               "position": 2,
-              "monthlyRatePercent": 0.73,
-              "annualRatePercent": 9.17
-            },
-            {
-              "institution": "BANCO SICOOB S.A.",
-              "cnpj8": "02038232",
-              "position": 3,
-              "monthlyRatePercent": 0.82,
-              "annualRatePercent": 10.28
+              "monthlyRatePercent": 1,
+              "annualRatePercent": 12.71
             },
             {
               "institution": "BCO DAYCOVAL S.A",
               "cnpj8": "62232889",
-              "position": 4,
+              "position": 3,
               "monthlyRatePercent": 1.21,
-              "annualRatePercent": 15.49
-            },
-            {
-              "institution": "BARI CIA HIPOTECÁRIA",
-              "cnpj8": "14511781",
-              "position": 5,
-              "monthlyRatePercent": 1.23,
-              "annualRatePercent": 15.77
+              "annualRatePercent": 15.48
             },
             {
               "institution": "BANCO BARI S.A.",
               "cnpj8": "00556603",
-              "position": 6,
-              "monthlyRatePercent": 1.3,
-              "annualRatePercent": 16.7
+              "position": 4,
+              "monthlyRatePercent": 1.29,
+              "annualRatePercent": 16.63
             }
           ]
         }
@@ -191,8 +149,8 @@
       "key": "vehicle",
       "label": "Financiamento veicular",
       "referencePeriod": {
-        "startDate": "2026-11-16",
-        "endDate": "2026-11-23"
+        "startDate": "2026-11-24",
+        "endDate": "2026-11-30"
       },
       "modalities": [
         {
@@ -205,281 +163,295 @@
               "institution": "BCO MERCEDES-BENZ S.A.",
               "cnpj8": "60814191",
               "position": 1,
-              "monthlyRatePercent": 0.59,
-              "annualRatePercent": 7.25
+              "monthlyRatePercent": 0.64,
+              "annualRatePercent": 7.91
             },
             {
               "institution": "BANCO HYUNDAI CAPITAL BRASIL",
               "cnpj8": "30172491",
               "position": 2,
-              "monthlyRatePercent": 0.99,
-              "annualRatePercent": 12.54
+              "monthlyRatePercent": 0.98,
+              "annualRatePercent": 12.38
             },
             {
               "institution": "CAIXA ECONOMICA FEDERAL",
               "cnpj8": "00360305",
               "position": 3,
-              "monthlyRatePercent": 1.01,
-              "annualRatePercent": 12.8
-            },
-            {
-              "institution": "BMW SA CFI",
-              "cnpj8": "04452473",
-              "position": 4,
-              "monthlyRatePercent": 1.02,
-              "annualRatePercent": 12.89
+              "monthlyRatePercent": 1.03,
+              "annualRatePercent": 13.02
             },
             {
               "institution": "BCO RCI BRASIL S.A.",
               "cnpj8": "62307848",
+              "position": 4,
+              "monthlyRatePercent": 1.04,
+              "annualRatePercent": 13.27
+            },
+            {
+              "institution": "BMW SA CFI",
+              "cnpj8": "04452473",
               "position": 5,
-              "monthlyRatePercent": 1.06,
-              "annualRatePercent": 13.45
-            },
-            {
-              "institution": "BCO DA AMAZONIA S.A.",
-              "cnpj8": "04902979",
-              "position": 6,
-              "monthlyRatePercent": 1.08,
-              "annualRatePercent": 13.76
-            },
-            {
-              "institution": "BCO DO BRASIL S.A.",
-              "cnpj8": "00000000",
-              "position": 7,
-              "monthlyRatePercent": 1.1,
-              "annualRatePercent": 14.09
-            },
-            {
-              "institution": "BCO VOLVO BRASIL S.A.",
-              "cnpj8": "58017179",
-              "position": 8,
-              "monthlyRatePercent": 1.24,
-              "annualRatePercent": 15.9
-            },
-            {
-              "institution": "BANCO CNH INDUSTRIAL CAPITAL S.A",
-              "cnpj8": "02992446",
-              "position": 9,
-              "monthlyRatePercent": 1.24,
-              "annualRatePercent": 15.91
-            },
-            {
-              "institution": "BCO GM S.A.",
-              "cnpj8": "59274605",
-              "position": 10,
-              "monthlyRatePercent": 1.25,
-              "annualRatePercent": 16.06
+              "monthlyRatePercent": 1.07,
+              "annualRatePercent": 13.62
             },
             {
               "institution": "BCO PACCAR S.A.",
               "cnpj8": "28517628",
-              "position": 11,
-              "monthlyRatePercent": 1.36,
-              "annualRatePercent": 17.64
+              "position": 6,
+              "monthlyRatePercent": 1.1,
+              "annualRatePercent": 14.01
+            },
+            {
+              "institution": "BCO DA AMAZONIA S.A.",
+              "cnpj8": "04902979",
+              "position": 7,
+              "monthlyRatePercent": 1.11,
+              "annualRatePercent": 14.2
+            },
+            {
+              "institution": "BCO DO BRASIL S.A.",
+              "cnpj8": "00000000",
+              "position": 8,
+              "monthlyRatePercent": 1.13,
+              "annualRatePercent": 14.49
+            },
+            {
+              "institution": "BCO GM S.A.",
+              "cnpj8": "59274605",
+              "position": 9,
+              "monthlyRatePercent": 1.24,
+              "annualRatePercent": 15.95
+            },
+            {
+              "institution": "BCO DO EST. DO PA S.A.",
+              "cnpj8": "04913711",
+              "position": 10,
+              "monthlyRatePercent": 1.27,
+              "annualRatePercent": 16.36
             },
             {
               "institution": "BANCO TRATON BRASIL S.A.",
               "cnpj8": "52067630",
-              "position": 12,
-              "monthlyRatePercent": 1.41,
-              "annualRatePercent": 18.35
+              "position": 11,
+              "monthlyRatePercent": 1.36,
+              "annualRatePercent": 17.52
             },
             {
-              "institution": "STELLANTIS FINANCIAMENTOS CFI",
-              "cnpj8": "03502961",
+              "institution": "SCANIA BCO S.A.",
+              "cnpj8": "11417016",
+              "position": 12,
+              "monthlyRatePercent": 1.54,
+              "annualRatePercent": 20.12
+            },
+            {
+              "institution": "BCO VOLVO BRASIL S.A.",
+              "cnpj8": "58017179",
               "position": 13,
-              "monthlyRatePercent": 1.62,
-              "annualRatePercent": 21.27
+              "monthlyRatePercent": 1.55,
+              "annualRatePercent": 20.21
             },
             {
               "institution": "BCO VOLKSWAGEN S.A",
               "cnpj8": "59109165",
               "position": 14,
-              "monthlyRatePercent": 1.63,
-              "annualRatePercent": 21.36
+              "monthlyRatePercent": 1.58,
+              "annualRatePercent": 20.67
             },
             {
-              "institution": "BCO BRADESCO S.A.",
-              "cnpj8": "60746948",
+              "institution": "STELLANTIS FINANCIAMENTOS CFI",
+              "cnpj8": "03502961",
               "position": 15,
-              "monthlyRatePercent": 1.7,
-              "annualRatePercent": 22.45
+              "monthlyRatePercent": 1.6,
+              "annualRatePercent": 20.92
             },
             {
-              "institution": "BCO DO EST. DO PA S.A.",
-              "cnpj8": "04913711",
+              "institution": "BANCO INTER",
+              "cnpj8": "00416968",
               "position": 16,
-              "monthlyRatePercent": 1.71,
-              "annualRatePercent": 22.59
+              "monthlyRatePercent": 1.63,
+              "annualRatePercent": 21.38
             },
             {
               "institution": "SAFRA SCFI S.A.",
               "cnpj8": "45437547",
               "position": 17,
-              "monthlyRatePercent": 1.72,
-              "annualRatePercent": 22.64
+              "monthlyRatePercent": 1.68,
+              "annualRatePercent": 22.11
             },
             {
-              "institution": "BRB - CFI S/A",
-              "cnpj8": "33136888",
+              "institution": "BANCO CNH INDUSTRIAL CAPITAL S.A",
+              "cnpj8": "02992446",
               "position": 18,
-              "monthlyRatePercent": 1.72,
-              "annualRatePercent": 22.75
+              "monthlyRatePercent": 1.75,
+              "annualRatePercent": 23.16
             },
             {
-              "institution": "BANCO INTER",
-              "cnpj8": "00416968",
+              "institution": "BCO RODOBENS S.A.",
+              "cnpj8": "33603457",
               "position": 19,
-              "monthlyRatePercent": 1.74,
-              "annualRatePercent": 23.05
+              "monthlyRatePercent": 1.79,
+              "annualRatePercent": 23.77
             },
             {
-              "institution": "BCO DO ESTADO DO RS S.A.",
-              "cnpj8": "92702067",
+              "institution": "BCO BRADESCO S.A.",
+              "cnpj8": "60746948",
               "position": 20,
-              "monthlyRatePercent": 1.83,
-              "annualRatePercent": 24.36
+              "monthlyRatePercent": 1.81,
+              "annualRatePercent": 23.98
             },
             {
               "institution": "BCO TOYOTA DO BRASIL S.A.",
               "cnpj8": "03215790",
               "position": 21,
-              "monthlyRatePercent": 1.84,
-              "annualRatePercent": 24.39
+              "monthlyRatePercent": 1.82,
+              "annualRatePercent": 24.2
             },
             {
               "institution": "SINOSSERRA S/A - SCFI",
               "cnpj8": "22639377",
               "position": 22,
               "monthlyRatePercent": 1.84,
-              "annualRatePercent": 24.45
-            },
-            {
-              "institution": "BCO RODOBENS S.A.",
-              "cnpj8": "33603457",
-              "position": 23,
-              "monthlyRatePercent": 1.86,
-              "annualRatePercent": 24.76
+              "annualRatePercent": 24.52
             },
             {
               "institution": "SANTANDER SCFI S.A.",
               "cnpj8": "07707650",
-              "position": 24,
-              "monthlyRatePercent": 1.89,
-              "annualRatePercent": 25.21
+              "position": 23,
+              "monthlyRatePercent": 1.85,
+              "annualRatePercent": 24.61
             },
             {
               "institution": "BANCO MONEO S.A.",
               "cnpj8": "07441209",
-              "position": 25,
-              "monthlyRatePercent": 1.91,
-              "annualRatePercent": 25.52
-            },
-            {
-              "institution": "BECKER FINANCEIRA SA - CFI",
-              "cnpj8": "20443996",
-              "position": 26,
-              "monthlyRatePercent": 1.99,
-              "annualRatePercent": 26.62
-            },
-            {
-              "institution": "BCO C6 S.A.",
-              "cnpj8": "31872495",
-              "position": 27,
-              "monthlyRatePercent": 1.99,
-              "annualRatePercent": 26.74
+              "position": 24,
+              "monthlyRatePercent": 1.86,
+              "annualRatePercent": 24.8
             },
             {
               "institution": "BCO BRADESCO FINANC. S.A.",
               "cnpj8": "07207996",
-              "position": 28,
-              "monthlyRatePercent": 2.04,
-              "annualRatePercent": 27.44
+              "position": 25,
+              "monthlyRatePercent": 1.91,
+              "annualRatePercent": 25.5
             },
             {
-              "institution": "BCO BRASILEIRO DE CRÉDITO S.A.",
-              "cnpj8": "01852137",
-              "position": 29,
-              "monthlyRatePercent": 2.05,
-              "annualRatePercent": 27.51
+              "institution": "BRB - CFI S/A",
+              "cnpj8": "33136888",
+              "position": 26,
+              "monthlyRatePercent": 1.96,
+              "annualRatePercent": 26.25
             },
             {
               "institution": "PORTOSEG S.A. CFI",
               "cnpj8": "04862600",
-              "position": 30,
-              "monthlyRatePercent": 2.05,
-              "annualRatePercent": 27.53
+              "position": 27,
+              "monthlyRatePercent": 1.97,
+              "annualRatePercent": 26.45
+            },
+            {
+              "institution": "BCO C6 S.A.",
+              "cnpj8": "31872495",
+              "position": 28,
+              "monthlyRatePercent": 1.98,
+              "annualRatePercent": 26.53
             },
             {
               "institution": "ITAÚ UNIBANCO HOLDING S.A.",
               "cnpj8": "60872504",
-              "position": 31,
-              "monthlyRatePercent": 2.09,
-              "annualRatePercent": 28.12
+              "position": 29,
+              "monthlyRatePercent": 2.05,
+              "annualRatePercent": 27.5
             },
             {
-              "institution": "BCO BANESTES S.A.",
-              "cnpj8": "28127603",
+              "institution": "BCO BRASILEIRO DE CRÉDITO S.A.",
+              "cnpj8": "01852137",
+              "position": 30,
+              "monthlyRatePercent": 2.05,
+              "annualRatePercent": 27.55
+            },
+            {
+              "institution": "BCO DO ESTADO DO RS S.A.",
+              "cnpj8": "92702067",
+              "position": 31,
+              "monthlyRatePercent": 2.06,
+              "annualRatePercent": 27.77
+            },
+            {
+              "institution": "GAZINCRED S.A. SCFI",
+              "cnpj8": "11760553",
               "position": 32,
-              "monthlyRatePercent": 2.15,
-              "annualRatePercent": 29.08
+              "monthlyRatePercent": 2.2,
+              "annualRatePercent": 29.79
             },
             {
               "institution": "BCO VOTORANTIM S.A.",
               "cnpj8": "59588111",
               "position": 33,
-              "monthlyRatePercent": 2.26,
-              "annualRatePercent": 30.81
+              "monthlyRatePercent": 2.3,
+              "annualRatePercent": 31.32
+            },
+            {
+              "institution": "BCO BANESTES S.A.",
+              "cnpj8": "28127603",
+              "position": 34,
+              "monthlyRatePercent": 2.35,
+              "annualRatePercent": 32.11
             },
             {
               "institution": "BCO HONDA S.A.",
               "cnpj8": "03634220",
-              "position": 34,
-              "monthlyRatePercent": 2.46,
-              "annualRatePercent": 33.92
-            },
-            {
-              "institution": "BCO YAMAHA MOTOR S.A.",
-              "cnpj8": "10371492",
               "position": 35,
-              "monthlyRatePercent": 2.58,
-              "annualRatePercent": 35.77
+              "monthlyRatePercent": 2.37,
+              "annualRatePercent": 32.44
             },
             {
               "institution": "OMNI BANCO S.A.",
               "cnpj8": "60850229",
               "position": 36,
-              "monthlyRatePercent": 2.61,
-              "annualRatePercent": 36.29
+              "monthlyRatePercent": 2.51,
+              "annualRatePercent": 34.69
             },
             {
-              "institution": "BANCO PAN",
-              "cnpj8": "59285411",
+              "institution": "BCO YAMAHA MOTOR S.A.",
+              "cnpj8": "10371492",
               "position": 37,
-              "monthlyRatePercent": 2.95,
-              "annualRatePercent": 41.75
+              "monthlyRatePercent": 2.62,
+              "annualRatePercent": 36.38
+            },
+            {
+              "institution": "AGORACRED S/A SCFI",
+              "cnpj8": "36321990",
+              "position": 38,
+              "monthlyRatePercent": 2.81,
+              "annualRatePercent": 39.48
             },
             {
               "institution": "FINAMAX S.A. CFI",
               "cnpj8": "00411939",
-              "position": 38,
-              "monthlyRatePercent": 3,
-              "annualRatePercent": 42.58
+              "position": 39,
+              "monthlyRatePercent": 2.83,
+              "annualRatePercent": 39.85
+            },
+            {
+              "institution": "BANCO PAN",
+              "cnpj8": "59285411",
+              "position": 40,
+              "monthlyRatePercent": 2.89,
+              "annualRatePercent": 40.75
             },
             {
               "institution": "BCO DAYCOVAL S.A",
               "cnpj8": "62232889",
-              "position": 39,
+              "position": 41,
               "monthlyRatePercent": 3.25,
-              "annualRatePercent": 46.71
+              "annualRatePercent": 46.7
             },
             {
               "institution": "OMNI SA CFI",
               "cnpj8": "92228410",
-              "position": 40,
-              "monthlyRatePercent": 3.48,
-              "annualRatePercent": 50.68
+              "position": 42,
+              "monthlyRatePercent": 3.41,
+              "annualRatePercent": 49.61
             }
           ]
         }
